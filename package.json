@@ -1,0 +1,19 @@
+{
+  "name": "tech-debt-night-crew",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "test": "node --test test/",
+    "sample-test": "node --test sample-app/test/"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.5.0",
+    "@future-agi/omega-sdk": "1.5.0",
+    "@future-agi/omega-memory": "1.5.0"
+  }
+}

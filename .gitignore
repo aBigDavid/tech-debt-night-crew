@@ -1,3 +1,5 @@
 node_modules/
+runs/current/
+runs/checkpoint.json
 .env
-*.log
+.omega/
