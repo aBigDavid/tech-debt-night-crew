@@ -61,7 +61,40 @@ node src/cli.js run
 ```
 
 ### Resume After Pulling the Plug
-The tool automatically saves checkpoints, so you can resume interrupted runs.
+Checkpoint is written at start and after every issue (atomic replace).
+Kill the process mid-shift and restart the same command: finished
+issues are skipped (`already-done`), work resumes at the next issue,
+nothing is redone. Rehearsed 2026-12-19 (kill -> restart -> skip-done).
+
+### Morning Report
+Every run ends with `morning-report.md` in the run directory: issues
+fixed, issues that failed tests (named, not hidden), quality-gate
+status, and what needs human attention. Timestamped `events.jsonl`
+(crew.start, scout.queue, fixer.start/complete, crew.issue-done)
+proves the unattended run; formal run logs live under `runs/`.
+
+### Built mainly with Tirion — disclosure
+Subject code (`src/`, `sample-app/`, `test/`) was written by Tirion
+0.5.0.983 headless on a local Ollama qwen3-coder:30b model ($0).
+Muse (LU) wrote chunk prompts, verification and orchestration only.
+Session ids and evidence: `docs/BUILD-EVIDENCE.md`.
+
+## Formal Unattended Run (2026-12-19)
+
+The formal shift ran unattended on 2026-12-19, 12:42:47–18:29:39
+(Beijing time), processing 12 seeded issues at 30-minute intervals:
+**5 fixed** (SEED-2, SEED-1, SEED-6, SEED-7, SEED-8) and
+**7 tests-failed** (SEED-5, SEED-12, SEED-3, SEED-10, SEED-9,
+SEED-4, SEED-11), named honestly in the morning report rather than
+forced green. Full evidence in
+[`runs/formal-20261219b/`](runs/formal-20261219b/): timestamped
+`events.jsonl` (crew.start → scout.queue → fixer.start/complete per
+issue → gatekeeper.report → crew.complete) and `morning-report.md`,
+plus the checkpoint file
+[`runs/formal-20261219b-checkpoint.json`](runs/formal-20261219b-checkpoint.json).
+The in-run quality-gate check was skipped in dry-run mode
+(`SKIPPED-DRYRUN` in the report); the SonarQube Cloud quality gate
+for `main` is verified separately at the project link below.
 
 ## SonarQube Cloud Project
 
