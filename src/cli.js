@@ -26,7 +26,9 @@ for (let i = 0; i < args.length; i++) {
 }
 
 // Set environment variables based on parsed arguments
-process.env.DRY_RUN = dryRun ? "1" : "0";
+if (dryRun) {
+  process.env.DRY_RUN = "1";
+}
 if (maxIssues !== null) { process.env.MAX_ISSUES = maxIssues.toString(); }
 if (issueDelayMs !== null) { process.env.ISSUE_DELAY_MS = issueDelayMs.toString(); }
 

@@ -59,11 +59,11 @@ export async function omegaNarration({ config, logger, deps }) {
   try {
     const result = runCommand(config.omegaCmd, [
       "agents", "run",
-      "Summarize this night shift in 3 bullet points for the morning report. Do not use tools.",
-      "--model", "ollama:" + config.ollamaModel,
-      "--workspace", process.cwd(),
-      "--ephemeral",
-      "--timeout-ms", "180000"
+      "Reply with 3 short bullet points summarizing a night shift. No tools.",
+      "--no-browser",
+      "--approval", "deny",
+      "--max-turns", "2",
+      "--timeout-ms", "300000"
     ]);
     
     logger.log("omega.narration", { ok: result.ok });

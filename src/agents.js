@@ -1,5 +1,6 @@
 import { fetchIssues, rankIssues, fetchQualityGate } from './sonar.js';
 import { writeFileSync, mkdirSync } from 'fs';
+import { spawnSync } from 'child_process';
 
 // Seed issues for sample-app/src/pricing.js
 const SEED_ISSUES = [
@@ -112,8 +113,8 @@ export async function gatekeeper({ results, config, logger, deps }) {
 ## Summary
 
 - Fixed: ${results.filter(r => r.status === "fixed").length}
-- Failed: ${results.filter(r => r.status === "tests-failed").length}
-- Skipped: ${results.filter(r => r.status === "already-done").length}
+- Failed: ${results.filter(r => r.status === "failed" || r.status === "tests-failed").length}
+- Skipped: ${results.filter(r => r.status === "already-done" || r.status === "dry-run").length}
 - Needs Human: ${results.filter(r => r.status === "needs-human").length}
 
 ## Quality Gate Status
@@ -167,13 +168,17 @@ ${results
 }
 
 export function defaultRunCommand(cmd, args, opts) {
-  const { spawnSync } = require('child_process');
   const result = spawnSync(cmd, args, {
-    ...opts,
-    shell: false,
+    cwd: opts && opts.cwd,
     encoding: 'utf8',
-    timeout: 960000
+    timeout: 960000,
+    shell: cmd.endsWith('.cmd') || cmd.endsWith('.bat'),
+    input: ''
   });
+  
+  if (result.error) {
+    return { ok: false, status: null, stdout: '', stderr: String(result.error.message) };
+  }
   
   return {
     ok: result.status === 0,
