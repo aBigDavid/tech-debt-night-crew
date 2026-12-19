@@ -4,6 +4,11 @@ import { scout, fixer, gatekeeper, defaultRunCommand } from './agents.js';
 export async function runCrew({ config, logger, deps = {} }) {
   // Load checkpoint
   const checkpoint = loadCheckpoint(config.checkpointFile);
+  // Persist a checkpoint immediately so even a death on issue #1 is resumable
+  // and distinguishable from "never started".
+  if (!checkpoint.startedAt) checkpoint.startedAt = new Date().toISOString();
+  saveCheckpoint(config.checkpointFile, checkpoint);
+  logger.log("crew.start", { pid: process.pid, checkpointFile: config.checkpointFile });
   
   // Get scout queue
   const issues = await scout({ config, logger, deps: { ...deps, fetchIssues: deps.fetchIssues || null, rankIssues: deps.rankIssues || null } });
@@ -37,8 +42,8 @@ export async function runCrew({ config, logger, deps = {} }) {
     
     logger.log("crew.issue-done", { issue: issue.key, status: result.status });
     
-    // Wait if delay is specified
-    if (config.issueDelayMs > 0) {
+    // Wait between issues (not after the last one: that only pads the clock)
+    if (config.issueDelayMs > 0 && i < Math.min(issues.length, config.maxIssues) - 1) {
       await new Promise(resolve => setTimeout(resolve, config.issueDelayMs));
     }
     

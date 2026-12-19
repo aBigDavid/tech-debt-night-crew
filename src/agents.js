@@ -44,6 +44,9 @@ export async function scout({ config, logger, deps }) {
 
 export async function fixer({ issue, config, logger, deps }) {
   const runCommand = (deps && deps.runCommand) || defaultRunCommand;
+  // Log BEFORE the blocking spawnSync: without this, a silent death during
+  // the first Tirion call leaves scout.queue as the last event (2026-12-19).
+  logger.log("fixer.start", { issue: issue.key, pid: process.pid });
   
   if (config.dryRun) {
     logger.log("fixer.dryrun", { issue: issue.key });
