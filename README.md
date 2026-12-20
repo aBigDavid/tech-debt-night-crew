@@ -79,22 +79,30 @@ Subject code (`src/`, `sample-app/`, `test/`) was written by Tirion
 Muse (LU) wrote chunk prompts, verification and orchestration only.
 Session ids and evidence: `docs/BUILD-EVIDENCE.md`.
 
-## Formal Unattended Run (2026-12-19)
+## Formal Unattended Run (2026-12-19 → 2026-12-20, >6h)
 
-The formal shift ran unattended on 2026-12-19, 12:42:47–18:29:39
-(Beijing time), processing 12 seeded issues at 30-minute intervals:
-**5 fixed** (SEED-2, SEED-1, SEED-6, SEED-7, SEED-8) and
-**7 tests-failed** (SEED-5, SEED-12, SEED-3, SEED-10, SEED-9,
-SEED-4, SEED-11), named honestly in the morning report rather than
-forced green. Full evidence in
-[`runs/formal-20261219b/`](runs/formal-20261219b/): timestamped
+The qualifying formal shift ran fully unattended from 2026-12-19
+18:53:09 to 2026-12-20 01:09:44 (Beijing time) — **6h16m35s**,
+crew.start → crew.complete in the timestamped log — processing 12
+seeded issues at 33-minute intervals: **1 fixed** (SEED-2) and
+**11 tests-failed** (SEED-5, SEED-12, SEED-3, SEED-1, SEED-6,
+SEED-7, SEED-8, SEED-10, SEED-9, SEED-4, SEED-11), named honestly
+in the morning report rather than forced green. Full evidence in
+[`runs/formal-20261219c/`](runs/formal-20261219c/): timestamped
 `events.jsonl` (crew.start → scout.queue → fixer.start/complete per
 issue → gatekeeper.report → crew.complete) and `morning-report.md`,
 plus the checkpoint file
-[`runs/formal-20261219b-checkpoint.json`](runs/formal-20261219b-checkpoint.json).
+[`runs/formal-20261219c-checkpoint.json`](runs/formal-20261219c-checkpoint.json).
 The in-run quality-gate check was skipped in dry-run mode
-(`SKIPPED-DRYRUN` in the report); the SonarQube Cloud quality gate
-for `main` is verified separately at the project link below.
+(`SKIPPED-DRYRUN` in the report) and the Omega narration call
+returned `ok:false`; the SonarQube Cloud quality gate for `main`
+is verified separately at the project link below.
+
+An earlier same-day shift (2026-12-19 12:42:47–18:29:39 Beijing,
+5h47m, 12 issues at 30-minute intervals, 5 fixed / 7 tests-failed)
+is kept for comparison in
+[`runs/formal-20261219b/`](runs/formal-20261219b/); it fell short
+of six hours, which is why the supplemental run above was run.
 
 ## SonarQube Cloud Project
 
